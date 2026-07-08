@@ -1,13 +1,13 @@
 # 🤖 Gêmeo Digital
 
-Um agente de IA que representa meu perfil profissional em uma página de chat. Ele responde perguntas sobre minha formação, experiência e habilidades como se fosse eu, e sabe agir sozinho quando precisa: registra o contato de quem quer falar comigo e avisa quando recebe uma pergunta que não sabe responder — tudo isso me notificando em tempo real pelo Telegram.
+Um agente de IA que representa um perfil profissional em uma página de chat. Ele responde perguntas sobre a formação, experiência e habilidades como se fosse a pessoa, e sabe agir sozinho quando precisa: registra o contato de quem quer falar e avisar quando receber uma pergunta que não sabe responder — tudo isso notificando em tempo real pelo Telegram.
 
 Projeto desenvolvido como exercício de um curso de agentes de IA, com melhorias próprias em cima do material original.
 
 ## ✨ Funcionalidades
 
-- **Chat interativo** com interface web feita em [Gradio](https://www.gradio.app/), com tema customizado (dark/light) e exemplos de perguntas prontos
-- **Personalidade baseada em dados reais**: o agente é alimentado com um resumo de carreira (`summary.txt`) e o conteúdo extraído do meu perfil do LinkedIn (PDF)
+- **Chat interativo** com interface web feita em [Gradio](https://www.gradio.app/) e com exemplos de perguntas prontos
+- **Personalidade baseada em dados reais**: o agente é alimentado com um resumo de carreira (`summary.txt`) e o conteúdo extraído do perfil do LinkedIn (PDF)
 - **Tool calling**: o LLM decide sozinho quando chamar funções específicas, sem precisar de regras fixas no código
   - `record_user_details` — registra nome, e-mail e contexto de quem quer entrar em contato
   - `record_unknown_question` — registra qualquer pergunta que o agente não sabe responder, em vez de inventar uma resposta
@@ -18,7 +18,6 @@ Projeto desenvolvido como exercício de um curso de agentes de IA, com melhorias
 
 - Python
 - [Gradio](https://www.gradio.app/) — interface de chat
-- [OpenAI SDK](https://github.com/openai/openai-python) — usado como client universal (compatível com Ollama, Gemini e OpenAI via `base_url`)
 - [Ollama](https://ollama.com/) — execução do modelo `gpt-oss:120b-cloud`
 - [pypdf](https://pypi.org/project/pypdf/) — extração de texto do PDF do LinkedIn
 - [Telegram Bot API](https://core.telegram.org/bots/api) — notificações em tempo real
@@ -104,7 +103,8 @@ Crie um arquivo `.env` na raiz do projeto:
 TELEGRAM_BOT_TOKEN=seu_token_aqui
 TELEGRAM_CHAT_ID=seu_chat_id_aqui
 
-# Necessário apenas se for usar Gemini em vez de Ollama
+# Necessário apenas se for usar OpenAI ou Gemini em vez de Ollama
+OPENAI_API_KEY=sua_chave_aqui
 GOOGLE_API_KEY=sua_chave_aqui
 ```
 
@@ -134,12 +134,7 @@ digital_twin/
 └── .gitignore
 ```
 
-## 🔮 Próximos passos
-
-- Implementar RAG para buscar apenas os trechos relevantes do contexto em vez de carregar o documento inteiro em cada mensagem
-- Adicionar retry automático nas chamadas ao LLM para lidar com picos de indisponibilidade
-- Testar outros modelos locais via Ollama para comparar qualidade de resposta e uso de tool calling
 
 ## 📚 Créditos
 
-Projeto baseado em um exercício de curso sobre agentes de IA, com adaptações e funcionalidades adicionais implementadas por mim.
+Projeto baseado em um exercício de curso sobre agentes de IA, de Ed Donner (https://www.linkedin.com/in/eddonner/ ) com adaptações e funcionalidades adicionais implementadas por mim.
